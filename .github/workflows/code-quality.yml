@@ -1,0 +1,35 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Syntax & Advisory Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate Python syntax and config JSON
+        run: python scripts/check_python.py
+
+      - name: Install Ruff transiently for advisory linting
+        run: pip install --no-cache-dir ruff
+
+      - name: Run Ruff (advisory, non-blocking)
+        continue-on-error: true
+        run: ruff check src scripts --output-format=github
