@@ -1,0 +1,43 @@
+{
+  "video": {
+    "orientation": "vertical",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 52,
+    "codec": "libx264",
+    "pixel_format": "yuv420p",
+    "crf": 18,
+    "preset": "medium"
+  },
+  "basemap": {
+    "provider": "eox_sentinel2_cloudless",
+    "satellite_url_template": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
+    "terrain_url_template": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "attribution": "Satellite: EOxCloudless by EOX IT Services GmbH (modified Copernicus Sentinel data) | Terrain: AWS Open Data / Mapzen",
+    "tile_size": 256,
+    "dark_grade": {
+      "brightness": 0.52,
+      "contrast": 1.20,
+      "saturation": 0.76,
+      "cool_shadow_tint": [0.90, 0.96, 1.08],
+      "relief_strength": 0.40,
+      "sun_azimuth_deg": 315.0,
+      "sun_altitude_deg": 38.0
+    }
+  },
+  "style": {
+    "background_hex": "#05070B",
+    "marker_color": "#FFFFFF",
+    "typography_color": "#FFFFFF",
+    "subtle_text_color": "#C8D3E0",
+    "mode_colors": {
+      "IN_TRAIN": "#00E5FF",
+      "MOTORCYCLING": "#FF6D00",
+      "IN_PASSENGER_VEHICLE": "#FF2E88",
+      "WALKING": "#A8FF35",
+      "CYCLING": "#FFD600",
+      "UNKNOWN": "#B0BEC5"
+    }
+  }
+}
