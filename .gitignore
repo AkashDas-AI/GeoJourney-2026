@@ -3,6 +3,9 @@ Timeline.json
 data/intermediate/
 data/tiles_cache/
 
+# Local-only documentation (kept out of public repository)
+docs/LOCAL_CLEANUP_AND_RESTORATION_GUIDE.md
+
 # Virtual environment & Python cache
 .venv/
 __pycache__/
