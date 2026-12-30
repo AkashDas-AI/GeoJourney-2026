@@ -2,8 +2,8 @@
 
 ## Python Environment
 
-- **Interpreter:** Python `3.11.0` (`C:\Users\rishi\AppData\Local\Programs\Python\Python311\python.exe`)
-- **Isolated Virtual Environment:** `D:\Google Trips 2026 video\.venv\`
+- **Interpreter:** Python `3.11.0` (`<USER_PYTHON_PATH>\Python311\python.exe`)
+- **Isolated Virtual Environment:** `<PROJECT_ROOT>\.venv\`
 - **System Tools Checked:** Git (`available`), Node.js (`available`), `winget` (`available`), system-wide FFmpeg/ffprobe (`not installed` — intentionally replaced by bundled `imageio-ffmpeg`), CairoSVG (`not installed`, not required).
 
 ---
