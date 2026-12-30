@@ -21,12 +21,13 @@ A local-first Python pipeline that converts an Android Google Maps Timeline expo
 
 ## Table of Contents
 
+- [Project Demo](#project-demo)
+- [Visual Gallery](#visual-gallery)
 - [Project Overview](#project-overview)
 - [Motivation](#motivation)
 - [Objectives](#objectives)
 - [Key Features](#key-features)
 - [Video Preview](#video-preview)
-- [Screenshots and Visual Gallery](#screenshots-and-visual-gallery)
 - [Technology Stack](#technology-stack)
 - [Architecture Overview](#architecture-overview)
 - [Repository Directory Structure](#repository-directory-structure)
@@ -48,6 +49,44 @@ A local-first Python pipeline that converts an Android Google Maps Timeline expo
 - [Data Attribution and Acknowledgements](#data-attribution-and-acknowledgements)
 - [Future Improvements](#future-improvements)
 - [License](#license)
+
+---
+
+## Project Demo
+
+**Somewhere Between Here and There | 2026**
+
+A cinematic travel recap generated using GeoJourney-2026, transforming Google Maps Timeline data into a privacy-preserving geospatial visualization and animated travel video.
+
+- **Watch on YouTube (Unlisted):** [https://youtube.com/shorts/N9Q2irFfBz8](https://youtube.com/shorts/N9Q2irFfBz8)
+
+[![Somewhere Between Here and There 2026 Video Preview](images/01-final-video-preview.png)](https://youtube.com/shorts/N9Q2irFfBz8)
+
+*Thumbnail extracted directly from frame 105 (3.5 s) of the rendered MP4 output. Click the image or link above to open the unlisted YouTube Short.*
+
+---
+
+## Visual Gallery
+
+All visual evidence below is extracted from existing privacy-masked project outputs or generated programmatically from aggregate metadata. No raw Timeline records, exact private coordinates, or protected home/work locations are displayed.
+
+| Preview | Asset | What It Demonstrates |
+| :---: | :--- | :--- |
+| ![Final Video Preview](images/01-final-video-preview.png) | `images/01-final-video-preview.png` | **Opening title frame** extracted from the final MP4 (`1080 x 1920`, scaled to `640 x 1138`), showing the dark satellite overview and `5 km` exclusion gap. |
+| ![Route Overview](images/02-route-overview.png) | `images/02-route-overview.png` | **Complete privacy-masked route network** with the glassmorphic finale card summarizing `763.4 km` visible across all five transport modes (`633 / 63 / 56 / 8 / 3 km`). |
+| ![Satellite and Terrain Rendering](images/05-terrain-satellite.png) | `images/05-terrain-satellite.png` | **Sentinel-2 Cloudless satellite imagery and Terrarium DEM relief** at `z13`, featuring the `33.7 km` longest visible train corridor and mandatory EOX/AWS attribution. |
+| ![Rendered Animation Frame](images/06-rendered-frame.png) | `images/06-rendered-frame.png` | **Mid-journey rendered animation frame** (frame `600`, `20.0 s`) from the final MP4 showing progressive trail glow, pulsing white GPS marker, and live HUD (`356.2 KM`). |
+
+### Technical Diagrams
+
+![Privacy Exclusion Zone Continuous Geometry Clipping](images/03-privacy-clipping.png)
+*`images/03-privacy-clipping.png`: Anonymized schematic illustrating local AEQD (`+proj=aeqd`) projection and Shapely `LineString.difference(disk)` clipping around the `5.0 km + 5 m` exclusion zone, including detection of chord-bisecting segments.*
+
+![Chronological Activity Timeline Oct-Dec 2026](images/04-journey-timeline.png)
+*`images/04-journey-timeline.png`: Daily stacked visible distance by transport mode and cumulative distance curve across Q4 2026 (`110` public sub-segments, `763.37 km` outside `5 km`).*
+
+![GeoJourney-2026 System Architecture and Data Flow](images/07-project-architecture.png)
+*`images/07-project-architecture.png`: End-to-end architecture mapping actual source modules from read-only `Timeline.json` ingestion through AEQD privacy clipping, offline tile caching, animation, and H.264 MP4 encoding.*
 
 ---
 
@@ -105,18 +144,7 @@ Google's migration to on-device Timeline storage makes `Timeline.json` exports r
 
 The final rendered video (`outputs/final/google_maps_timeline_2026.mp4`, approximately `55.03 MB`) is intentionally excluded from Git via `.gitignore` because it exceeds GitHub's recommended `50 MB` file-size threshold.
 
-> **Video Preview Placeholder:** No public video URL is currently attached. Once published externally (for example, as a GitHub Release asset or hosted preview link), insert the verified link here.
-
----
-
-## Screenshots and Visual Gallery
-
-No screenshots are currently committed in `images/` to avoid publishing unreviewed location imagery. The directory is tracked via `images/.gitkeep`.
-
-To add approved, privacy-safe preview images later:
-1. Place approved PNG or JPG files inside `images/`.
-2. Reference them here with relative Markdown paths, for example: `![Opening Overview](images/opening_overview.png)`.
-3. Verify each image reveals no sensitive coordinates or home-vicinity details before committing.
+The finished recap is hosted externally as an **unlisted YouTube Short**: [Somewhere Between Here and There | 2026](https://youtube.com/shorts/N9Q2irFfBz8). See the [Project Demo](#project-demo) and [Visual Gallery](#visual-gallery) sections above for the clickable preview and curated stills.
 
 ---
 
