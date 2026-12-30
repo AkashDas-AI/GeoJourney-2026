@@ -1,0 +1,19 @@
+# Private location data (never commit)
+Timeline.json
+data/intermediate/
+data/tiles_cache/
+
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Rendered outputs & logs
+outputs/previews/
+outputs/final/
+logs/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
